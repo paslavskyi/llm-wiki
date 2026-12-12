@@ -35,6 +35,12 @@ quote/excerpt, never a paraphrase. Any note cites it via `sources: [SRC-…]`.
 *(health)* accepted persona/segment/jtbd/pain/competitor/market-insight without
 `sources`; sources nothing cites.
 
+## Triage — `triage` (any type)
+The points of a task, set with `npm run triage -- set <ID>` (skill `kb-triage` has
+the scale). Defect: `kind, frequency, impact, silent, evidence, floor?, urgent?, by,
+why`; work: `kind, value, unblocks, size, goal?, by, why`. Score and class are
+derived, never stored. When you rewrite a note that has it, keep it.
+
 ## Requirements & stories — FR-, NFR-, STORY-
 - `requirement`/`nfr`: required `priority` (must|should|could|wont) and
   `category` (functional|non-functional).
