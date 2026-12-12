@@ -11,6 +11,7 @@ import { checkRelations, dependencyCycles } from '../lib/relations.mjs';
 import { checkAcceptance } from '../lib/acceptance.mjs';
 import { checkDecision } from '../lib/decision.mjs';
 import { checkValidation } from '../lib/assumption.mjs';
+import { checkTriage } from '../lib/triage.mjs';
 import { domainOf } from '../lib/domain.mjs';
 import { loadConfig } from '../lib/config.mjs';
 
@@ -105,6 +106,7 @@ export async function validateNotes(rootDir) {
     for (const e of checkAcceptance(fm)) errors.push(`${id}: ${e}`);
     for (const e of checkDecision(fm, note.body, { requiredSince })) errors.push(`${id}: ${e}`);
     for (const e of checkValidation(fm)) errors.push(`${id}: ${e}`);
+    for (const e of checkTriage(fm)) errors.push(`${id}: ${e}`);
 
     if (!note.fileName.startsWith(`${id}-`) && note.fileName !== `${id}.md`) {
       errors.push(`${id}: filename "${note.fileName}" must start with the id`);
@@ -162,6 +164,8 @@ export async function validateNotes(rootDir) {
         errors.push(`${who}: sources → ${s} must point to a source note`);
       }
     }
+    const goal = fm.triage?.goal;
+    if (goal && !ids.has(goal)) errors.push(`${who}: triage.goal → ${goal} does not exist`);
     const topic = fm.topic;
     if (typeof topic === 'string' && topic) {
       if (!ids.has(topic)) {

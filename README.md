@@ -95,6 +95,11 @@ KPI та маркетингові стратегії.
   Я веду впорядковану чергу (порядок = послідовність виконання) і backlog;
   **виконане не зберігається списком — воно виводиться з історії змін плану**.
   *(навичка `kb-plan`)*
+- **Пріоритети.** Скажи **«оціни задачу …»** — я дам бали за спільною шкалою
+  (дефект: як часто + наскільки боляче; нова робота: цінність + що розблоковує),
+  клас P0–P3 і гіпотетичне місце в черзі. **Задача без оцінки в чергу чи в роботу
+  не потрапить.** Порядок черги і останнє слово щодо балів — за тобою.
+  *(навичка `kb-triage`)*
 - **Timeline продукту.** Стадії розвитку одна за одною (наприклад: single-user →
   multi-user → beta → release) з плановими датами; статуси (досягнуто / в роботі /
   прострочено / наступна) і точка **«ми зараз тут»** обчислюються самі.
@@ -181,6 +186,7 @@ health:
 | «покажи карту» | інтерактивна mind-map (дашборд або файл) |
 | «створи Goal "…" — включає …» | ціль зі складом і автопрогресом |
 | «зараз робимо A, потім B» / «A зроблено» | операційний план: черга/backlog/done |
+| «оціни задачу» / «що важливіше?» | бали, клас P0–P3, місце в черзі |
 | «відкрий дашборд» | живий PM-дашборд у браузері |
 | «що ми робили сьогодні?» | підсумок змін за період |
 | «запропонуй…» / «дослідь…» | пропозиція / дослідження → у нотатки |
@@ -288,6 +294,11 @@ Once delivery starts, the base doubles as a **PM tool**:
   I keep an ordered queue (order = execution sequence) and a backlog; **done is
   never stored as a list — it is derived from the plan's change history**.
   *(`kb-plan` skill)*
+- **Priorities.** Say **"score this task: …"** — I give points on one scale
+  (defect: how often + how much it hurts; new work: value + what it unblocks), a
+  class P0–P3 and a hypothetical place in the queue. **A task without a score
+  cannot enter the queue or work.** The queue order and the last word on the
+  points are yours. *(`kb-triage` skill)*
 - **Product timeline.** Development stages one after another (e.g. single-user →
   multi-user → beta → release) with planned dates; states (reached / in work /
   overdue / next) and the **"we are here"** point are computed automatically.
@@ -374,6 +385,7 @@ Say **"show the base health"** and I'll boil it down to a few "what's next" line
 | "show the map" | interactive mind-map (dashboard or file) |
 | "create a Goal '…' — it includes …" | goal with scope and auto-progress |
 | "now we do A, then B" / "A is done" | operational plan: queue/backlog/done |
+| "score this task" / "what matters more?" | points, class P0–P3, place in the queue |
 | "open the dashboard" | live PM dashboard in the browser |
 | "what did we do today?" | summary of changes over a period |
 | "propose…" / "research…" | proposal / research → into notes |

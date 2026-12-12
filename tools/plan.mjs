@@ -13,6 +13,7 @@
 //   node tools/plan.mjs promote ID [--pos N] # into queue (from backlog or new)
 //   node tools/plan.mjs move ID --pos N      # reorder within queue
 //   node tools/plan.mjs set [--active a,b] [--queue c,d] [--backlog e]
+//   An id entering active or queue must carry triage (npm run triage -- set ID).
 //   flags: --no-commit (skip the git commit), --today YYYY-MM-DD
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative } from 'node:path';
@@ -21,6 +22,7 @@ import { promisify } from 'node:util';
 import { loadNotes } from '../lib/load-notes.mjs';
 import { applyPlanOp, planReadiness } from '../lib/plan-core.mjs';
 import { loadPlanHistory } from '../lib/plan-history.mjs';
+import { outranked, triageLabel, untriagedEntrants } from '../lib/triage.mjs';
 import { writeNote } from './write-note.mjs';
 import { validateNotes } from './validate.mjs';
 
@@ -64,7 +66,14 @@ function assertKnownIds(ids, byId, planId) {
 }
 
 function fmtLists(fm, readiness) {
-  const mark = x => (readiness.blocked[x] ? `${x}  ⛔ чекає: ${readiness.blocked[x].join(', ')}` : x);
+  const higher = outranked(fm.queue ?? [], triageOf);
+  const queued = new Set(fm.queue ?? []);
+  const mark = x => [
+    x,
+    queued.has(x) || triageOf(x) ? `[${triageLabel(triageOf(x))}]` : '',
+    readiness.blocked[x] ? `⛔ чекає: ${readiness.blocked[x].join(', ')}` : '',
+    higher[x] ? `↓ нижче стоять вищі класом: ${higher[x].join(', ')}` : '',
+  ].filter(Boolean).join('  ');
   const line = (name, items, ordered = false) => items.length
     ? `${name}:\n${items.map((x, i) => `  ${ordered ? `${i + 1}. ` : '- '}${mark(x)}`).join('\n')}`
     : `${name}: (порожньо)`;
@@ -88,6 +97,7 @@ if (!plan) {
   process.exit(1);
 }
 
+const triageOf = id => byId.get(id)?.frontmatter.triage;
 const hist = await loadPlanHistory(ROOT);
 const doneIds = new Set(hist.done.map(e => e.id));
 const readinessOf = fm => planReadiness(fm.queue ?? [], notes, doneIds);
@@ -120,6 +130,13 @@ const { lists, message } = applyPlanOp(plan.frontmatter, {
 
 // 2. every id entering/staying in the plan must be live
 assertKnownIds([...lists.active, ...lists.queue, ...lists.backlog], byId, plan.frontmatter.id);
+
+// 2b. nothing enters work or the queue without triage
+const unscored = untriagedEntrants(plan.frontmatter, lists, triageOf);
+if (unscored.length) {
+  console.error(`plan ${args.verb}: no triage on ${unscored.join(', ')} — score it first (skill kb-triage, npm run triage -- set ID)`);
+  process.exit(1);
+}
 
 // 3. write through the pipeline (heal + schema + atomic)
 const fm = { ...plan.frontmatter, ...lists };

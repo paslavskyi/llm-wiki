@@ -24,10 +24,11 @@ tidy. It ships empty on purpose — you fork it and fill it with *your* domain
 
 ## What you get
 
-- **11 AI skills** that drive the whole workflow: orient, capture, recall, elicit
+- **12 AI skills** that drive the whole workflow: orient, capture, recall, elicit
   (dialogue engine), visualize, evolve, sanitize, recap — plus the PM layer:
   **goal** (goals with computed progress), **plan** (dialogue-driven operational
-  planning), **dashboard** (live local viewer).
+  planning), **triage** (one scoring scale for tasks), **dashboard** (live local
+  viewer).
 - A **deterministic write pipeline** — every note is auto-validated, healed to a
   healthy state, and atomically saved (no corrupted files, stable IDs, no broken
   links).
@@ -51,7 +52,7 @@ tidy. It ships empty on purpose — you fork it and fill it with *your* domain
 
 | Requirement | Why | Notes |
 |---|---|---|
-| **An LLM coding agent** with skills support (e.g. Claude Code) | Runs the 11 skills + hooks | The repo carries `.claude/skills/` and `.claude/settings.json`. |
+| **An LLM coding agent** with skills support (e.g. Claude Code) | Runs the 12 skills + hooks | The repo carries `.claude/skills/` and `.claude/settings.json`. |
 | **Node.js ≥ 20** (developed on v24) | Validation, indexing, mind-map, persistence tooling | `node --version` |
 | **Git** | The knowledge base *is* a git repo; history is the only store | `git --version` |
 | A modern **web browser** | View the live dashboard & mind-map | optional |

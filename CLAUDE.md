@@ -35,6 +35,8 @@ The interface is an LLM (you).
   folder must agree with the vocabulary below (`lib/vocabulary.mjs`).
 - Retire a note by deprecating it (`status: deprecated` + `superseded_by`);
   same-prefix change = rename-in-place, different prefix = tombstone (`kb-evolve`).
+- Never propose or queue a task without its score and its place in the plan
+  (`kb-triage`). The owner's correction of a score wins.
 - Never guess silently: mark gaps `[NEEDS CLARIFICATION: …]` / `[ASSUMPTION: …]`;
   a note with markers cannot be `accepted`.
 - **Before writing or changing a note, read its type's section in
@@ -66,6 +68,7 @@ The interface is an LLM (you).
 | clear deprecated-link debt in bulk | `kb-sanitize` |
 | goals (GOAL-) | `kb-goal` |
 | operational plan (PLAN-001) — never kb:write | `kb-plan` |
+| score a task before proposing or queueing it | `kb-triage` |
 | dashboard / map | `kb-dashboard`, `kb-visualize` |
 | "what changed …" | `kb-recap` |
 
@@ -84,6 +87,7 @@ independent.
 - `npm run query -- <name> [--param X]` — saved frontmatter queries (`queries/*.yml`,
   format in `lib/query.mjs`); `--list` shows them.
 - `npm run clarify` · `npm run impact -- <ID>` · `npm run plan -- <verb>` ·
+  `npm run triage -- set <ID>` ·
   `npm run dashboard` (http://localhost:4321, read-only) · `npm test`.
 - `lib/` pure modules, `tools/` CLIs + schemas, `test/` suite; `docs/superpowers/`
   is engine design history (not product knowledge).

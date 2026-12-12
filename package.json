@@ -11,6 +11,7 @@
     "mindmap": "node tools/mindmap-html.mjs",
     "dashboard": "node tools/dashboard/server.mjs",
     "plan": "node tools/plan.mjs",
+    "triage": "node tools/triage.mjs",
     "graph": "node tools/graph.mjs",
     "impact": "node tools/impact.mjs",
     "clarify": "node tools/clarify.mjs",

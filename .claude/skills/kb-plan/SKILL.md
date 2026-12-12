@@ -43,6 +43,9 @@ live in `tools/plan.mjs`; this skill ONLY translates language → commands.
 - On «X зроблено» where X is a goal or has a scope: check scope completion
   (`npm run impact -- X`, note statuses) and surface unfinished tails instead of
   silently closing.
+- An id entering the queue or work needs triage (`kb-triage`); the CLI refuses it
+  otherwise. `show` prints each item's class and marks an item that stands above
+  a higher class: report that, do not reorder by yourself.
 - Ambiguity (position in queue, what to do with unmentioned items in `set`) →
   ask, don't guess.
 - After every operation: show the resulting lists (the CLI prints them) so the
